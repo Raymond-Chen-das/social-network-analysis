@@ -6,7 +6,7 @@
 [![polars](https://img.shields.io/badge/polars-1.x-cd792c)](https://pola.rs/)
 [![networkx](https://img.shields.io/badge/networkx-3.x-blue)](https://networkx.org/)
 
-> 以 **SNA × ENA × DNA** 三維框架，分析 Stack Overflow 2015–2024 年五大技術社群的知識結構形成與演化——並量化 ChatGPT 發布對 AI/ML 社群的結構性衝擊。
+> 使用 SNA、ENA 與 DNA 比較 Stack Overflow 五個技術社群，檢視 ChatGPT 發布前後，不同標籤集合的共現結構如何變化。
 
 ---
 
@@ -18,11 +18,11 @@
 | **RQ2** | ChatGPT 發布前後，LLM 子集知識結構相似度 | **cosine = 0.21** |
 | **RQ3** | AI/ML 子社群數量從 2015 到 2024 年的變化 | **60 → 5 個** |
 
-- **RQ1（SNA）**：技術社群的邊界在資料中真實存在。7,555 名使用者同時活躍於全部五個社群，是跨領域知識流通的關鍵橋接者。
+- **RQ1（SNA）**　7,555 名使用者在五個社群都有活動紀錄。這是參與範圍的交集，無法由此確認知識如何流通。
 
-- **RQ2（ENA）**：ChatGPT 發布（2022/11）後 16 個月內，LLM 子集的知識連結從學術導向（BERT × HuggingFace）幾乎完全重組為工程應用導向（LangChain × OpenAI API）。
+- **RQ2（ENA）**　固定 20 個 LLM 標籤時，前後相似度為 0.209。擴大到 97 個 AI／ML 標籤則為 0.906。LLM 子集的變化無法代表整體 AI 領域，也不能單由發布時間推論成因。
 
-- **RQ3（DNA）**：AI/ML 社群歷經三個結構演化階段：整合期（2015–2018）→ 分化期（2018–2022）→ **結晶期**（2022–2024）。模組度 Q 上升的同時子社群數量下降——這是新興技術社群走向成熟的典型路徑。
+- **RQ3（DNA）**　2015–2024 年間，AI／ML 網路的模組度與子社群數量有所變化。這裡只描述所選時間窗與分群設定下的結構，無法據以判定技術成熟度。
 
 ---
 
@@ -36,7 +36,7 @@
 ![DNA Main](outputs/figures/dna_ai_ml_main.png)
 *37 個滑動窗口快照（6 個月視窗、3 個月步長），灰色帶為 null model 隨機基準。*
 
-### ENA：LLM 子集知識重組（ChatGPT 前後對比）
+### ENA：LLM 子集的標籤共現變化（ChatGPT 發布前後）
 ![ENA LLM](outputs/figures/ena_llm_pre_post.png)
 *左：ChatGPT 前（以 BERT 為中心）。右：ChatGPT 後（以 LangChain / OpenAI API 為中心）。*
 
@@ -166,11 +166,13 @@ python src/dna_analysis.py          # 約 31 秒
 
 | 分析 | 範圍 | Cosine Similarity | 詮釋 |
 |---|---|---:|---|
-| A | ai_ml（97 個標籤，全時段） | 0.906 | 整體結構穩定 |
-| B | LLM 子集（20 個標籤，前後比較） | **0.209** | 知識結構接近完全重組 |
+| A | ai_ml（97 個標籤，前後比較） | 0.906 | 整體連結權重較相似 |
+| B | LLM 子集（20 個標籤，前後比較） | **0.209** | 此子集的連結權重變化較大 |
 | C | 跨社群（5 個社群，PCA 投影） | 0.005–0.075 | 各社群 tag 詞彙幾乎不重疊 |
 
-完整結果：[`outputs/tables/ena_summary.md`](outputs/tables/ena_summary.md)
+以兩期共現矩陣的上三角（不含對角線）計算餘弦相似度。若只比較兩期都有連結的標籤，LLM 子集剩 11 個，相似度升至 **0.427**，AI／ML 剩 88 個，為 **0.927**。差距仍在，但新出現或消失的標籤會影響幅度。兩組大小與選取方式不同，無法據此判定 ChatGPT 的因果效果。
+
+執行 `python src/verify_ena.py` 可從庫內四份矩陣核對兩種口徑。原始彙整見 [ena_summary.md](outputs/tables/ena_summary.md)。
 
 ### DNA（Phase 5）
 
