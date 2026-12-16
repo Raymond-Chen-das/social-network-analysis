@@ -553,6 +553,7 @@ def write_dna_summary(
     lines.append(f"- **Sliding window**: {WINDOW_MONTHS}-month window, "
                  f"{STEP_MONTHS}-month step (50% overlap).\n")
     lines.append(f"- **Date range**: {DNA_START} to {DNA_END}.\n")
+    lines.append('- The end date is exclusive. The last two windows are truncated. Counts sum overlapping windows. Historical rewiring scores do not preserve edge weights and do not establish significance. Breakpoints are exploratory flags.\n')
     lines.append("- **Tag pools**: community-specific curated pools "
                  "(identical to Phase 4 ENA; 97/363/41/384/23 tags).\n")
     lines.append("- **Louvain**: resolution=1.0, random_state=42. "
@@ -579,7 +580,7 @@ def write_dna_summary(
         lines.append(f"| `{comm}` | {n_w} | {n_q:,} | {q_mean} | {q_min} | {q_max} |\n")
 
     if not ai_ml_df.empty:
-        lines.append("\n## AI/ML Temporal Snapshot (every 4th window)\n")
+        lines.append("\n## AI/ML Temporal Snapshot\n")
         lines.append("| window_start | window_end | n_q | Q | n_comm | null_Q | z |\n")
         lines.append("|---|---|---:|---:|---:|---:|---:|\n")
         step = max(1, len(ai_ml_df) // 20)

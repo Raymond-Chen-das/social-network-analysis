@@ -188,12 +188,7 @@ def main() -> None:
         )
 
     L.append("")
-    L.append("**z-score interpretation:** "
-             "z > 3 = community structure is significantly stronger than "
-             "expected from degree sequence alone; "
-             "0 < z < 3 = positive but not strongly significant; "
-             "z < 0 = observed Q is *lower* than random null "
-             "(see discussion for `global`).")
+    L.append('**Rewiring limitation.** Degree-preserving swaps do not preserve the original edge weights. The historical z-scores are descriptive, without a calibrated significance threshold.')
 
     # --- Section 2: Per-Louvain-community taxonomy purity ---
     L.append("\n## 2. Per-Louvain-community taxonomy purity (top 5 sub-clusters)\n")
@@ -257,28 +252,8 @@ def main() -> None:
              "argument: the original RQ1 wording is *bridge users connecting "
              "different technical communities*, which Section 3 "
              "(cross-community membership) addresses directly.")
-    L.append("- **`global` z-score is NEGATIVE (-1.43).** This means the "
-             "observed modularity is *lower* than the configuration-model "
-             "null. Likely cause: hub tags (`python`, `javascript`, `java` "
-             "with 2M+ uses each) bridge many communities in the actual "
-             "graph; degree-preserving rewiring scatters those hub edges "
-             "uniformly, allowing tighter, more modular sub-structures to "
-             "emerge in the null. This is a known artefact of scale-free "
-             "networks with super-hubs and is a finding rather than a bug.")
-    L.append("- **`ai_ml` and `cloud_devops` z-scores (1.44 and 0.49) are "
-             "below the typical z>3 threshold for strong significance.** "
-             "Possible causes: tight curated tag pools (97 and 384 tags "
-             "respectively) leave little room for null-model variation. "
-             "Modularity is still positive and clearly above 0.3, so "
-             "communities exist; the test simply cannot reject "
-             "the null at high confidence for these scopes.")
-    L.append("- **NMI values for community-scoped graphs are LOW** "
-             "(0.20–0.43) because each community-scoped tag graph contains "
-             "mostly tags from ONE taxonomy class. NMI penalises low "
-             "label diversity. The `global` graph (NMI=0.72) is where the "
-             "comparison is most informative — Louvain on the full taxonomy "
-             "rediscovers a partition that matches our manual labelling "
-             "fairly well.")
+    L.append('- The archived global z-score of -1.43 and the scope-specific values depend on the rewiring scheme. They do not isolate a cause or establish statistical significance.')
+    L.append('- NMI compares only labelled nodes. The global score uses 912 of 44,324 nodes, so it cannot validate the entire partition.')
     L.append("- **Reproducibility:** all stochastic operations use "
              "`random_state=42`. To reproduce: run "
              "`src/build_all_networks.py` → `src/sna_analysis.py` → "
